@@ -145,15 +145,17 @@ export function resolveClubCodeByName(teamName) {
 }
 
 export function renderClubLogo(code, clubName = '', size = 'md') {
+  const base = import.meta.env.BASE_URL || './';
   const safeCode = escapeHtml(String(code || '').toLowerCase());
   const safeAlt = escapeHtml(clubName ? `${clubName} Arması` : `${safeCode.toUpperCase()} Arması`);
-  const logoSrc = escapeHtml(getClubLogoUrl(safeCode) || `/assets/logos/${safeCode}.png`);
+  const logoSrc = escapeHtml(getClubLogoUrl(safeCode) || `${base}assets/logos/${safeCode}.png`);
+  const svgFallback = escapeHtml(`${base}assets/logos/${safeCode}.svg`);
   return `<img
     class="club-logo club-logo--${escapeHtml(size)}"
     src="${logoSrc}"
     alt="${safeAlt}"
     loading="eager"
-    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/assets/logos/${safeCode}.svg';}"
+    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${svgFallback}';}"
   />`;
 }
 

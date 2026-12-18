@@ -83,7 +83,8 @@ export class OSMWorldBuilder {
   async _loadAndBuild() {
     const code = String(this.stadium.code || 'gs').toLowerCase();
     try {
-      const res = await fetch(`/assets/osm/${code}.json`, { cache: 'default' });
+      const base = import.meta.env.BASE_URL || './';
+      const res = await fetch(`${base}assets/osm/${code}.json`, { cache: 'default' });
       if (!res.ok || this.disposed) return;
       const data = await res.json();
       if (this.disposed || !Array.isArray(data?.buildings)) return;

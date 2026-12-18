@@ -1,19 +1,26 @@
 import * as THREE from 'three';
 
+const BASE = import.meta.env.BASE_URL || './';
+
+export function resolvePublicAsset(relPath) {
+  const clean = String(relPath || '').replace(/^\/+/, '');
+  return `${BASE}${clean}`;
+}
+
 const DEFAULT_MANIFEST = {
   backgrounds: {
-    default: '/assets/backgrounds/default-stadium.jpg',
-    hero: '/assets/backgrounds/default-stadium.jpg',
-    gs: '/assets/backgrounds/gs-bg.jpg',
-    fb: '/assets/backgrounds/fb-bg.jpg',
-    bjk: '/assets/backgrounds/bjk-bg.jpg',
-    ts: '/assets/backgrounds/ts-bg.jpg',
+    default: resolvePublicAsset('assets/backgrounds/default-stadium.jpg'),
+    hero: resolvePublicAsset('assets/backgrounds/default-stadium.jpg'),
+    gs: resolvePublicAsset('assets/backgrounds/gs-bg.jpg'),
+    fb: resolvePublicAsset('assets/backgrounds/fb-bg.jpg'),
+    bjk: resolvePublicAsset('assets/backgrounds/bjk-bg.jpg'),
+    ts: resolvePublicAsset('assets/backgrounds/ts-bg.jpg'),
   },
   logos: {
-    gs: '/assets/logos/gs.png',
-    fb: '/assets/logos/fb.png',
-    bjk: '/assets/logos/bjk.png',
-    ts: '/assets/logos/ts.png',
+    gs: resolvePublicAsset('assets/logos/gs.png'),
+    fb: resolvePublicAsset('assets/logos/fb.png'),
+    bjk: resolvePublicAsset('assets/logos/bjk.png'),
+    ts: resolvePublicAsset('assets/logos/ts.png'),
   },
   references: {
     gs: { exterior: null, gate: null, all: [] },
@@ -43,25 +50,41 @@ export async function initAssetManifest() {
   if (manifestLoaded) return manifest;
   if (manifestPromise) return manifestPromise;
 
+  const isStaticHost =
+    typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+
+  const preloadBackgrounds = () => {
+    Object.values(manifest.backgrounds || {}).forEach((url) => {
+      if (url && !preloadedBgSet.has(url)) {
+        preloadedBgSet.add(url);
+        const img = new Image();
+        img.src = url;
+      }
+    });
+  };
+
+  if (isStaticHost) {
+    manifestLoaded = true;
+    preloadBackgrounds();
+    return manifest;
+  }
+
   manifestPromise = fetch('/api/assets/manifest', { cache: 'no-store' })
-    .then((res) => (res.ok ? res.json() : null))
+    .then((res) => {
+      const ct = res.headers.get('content-type') || '';
+      return res.ok && ct.includes('application/json') ? res.json() : null;
+    })
     .then((data) => {
       if (data && data.backgrounds && data.logos && data.references) {
         manifest = data;
       }
       manifestLoaded = true;
-      // Arka plan geçişlerinin anında akıcı olması için mevcut stadyum fotoğraflarını önbelleğe al
-      Object.values(manifest.backgrounds || {}).forEach((url) => {
-        if (url && !preloadedBgSet.has(url)) {
-          preloadedBgSet.add(url);
-          const img = new Image();
-          img.src = url;
-        }
-      });
+      preloadBackgrounds();
       return manifest;
     })
     .catch(() => {
       manifestLoaded = true;
+      preloadBackgrounds();
       return manifest;
     });
 
@@ -75,7 +98,7 @@ export function getAssetManifest() {
 export function getClubLogoUrl(code) {
   const c = String(code || '').toLowerCase();
   if (!c) return null;
-  return manifest.logos?.[c] || `/assets/logos/${c}.png`;
+  return manifest.logos?.[c] || resolvePublicAsset(`assets/logos/${c}.png`);
 }
 
 export function loadLogoImage(code) {
@@ -84,7 +107,7 @@ export function loadLogoImage(code) {
   if (logoImageCache.has(c)) return logoImageCache.get(c);
 
   const primaryUrl = getClubLogoUrl(c);
-  const fallbackUrl = `/assets/logos/${c}.svg`;
+  const fallbackUrl = resolvePublicAsset(`assets/logos/${c}.svg`);
 
   const loadOne = (url) =>
     new Promise((resolve) => {
