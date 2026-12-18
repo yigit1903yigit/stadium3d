@@ -1,0 +1,286 @@
+{
+  "source": "geo-verified-cache",
+  "stadium": "ts",
+  "center": {
+    "lat": 40.9967,
+    "lng": 39.6476
+  },
+  "buildings": [
+    {
+      "name": "Akyazı Antrenman Tesisi",
+      "height": 18,
+      "style": "modern",
+      "polygon": [
+        [
+          -140.98,
+          113.59
+        ],
+        [
+          -113.14,
+          116.51
+        ],
+        [
+          -115.02,
+          134.41
+        ],
+        [
+          -142.86,
+          131.49
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Konut 1",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          -88,
+          145
+        ],
+        [
+          -64,
+          145
+        ],
+        [
+          -64,
+          163
+        ],
+        [
+          -88,
+          163
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Konut 2",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          -35,
+          159
+        ],
+        [
+          -9,
+          159
+        ],
+        [
+          -9,
+          177
+        ],
+        [
+          -35,
+          177
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Konut 3",
+      "height": 20,
+      "style": "residential",
+      "polygon": [
+        [
+          24,
+          159
+        ],
+        [
+          48,
+          159
+        ],
+        [
+          48,
+          177
+        ],
+        [
+          24,
+          177
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Sağlık Kompleksi",
+      "height": 26,
+      "style": "modern",
+      "polygon": [
+        [
+          79.03,
+          145.52
+        ],
+        [
+          106.88,
+          142.59
+        ],
+        [
+          108.97,
+          162.48
+        ],
+        [
+          81.12,
+          165.41
+        ]
+      ]
+    },
+    {
+      "name": "Spor Kompleksi Ek Bina",
+      "height": 22,
+      "style": "modern",
+      "polygon": [
+        [
+          131.46,
+          120.41
+        ],
+        [
+          157.07,
+          115.89
+        ],
+        [
+          160.54,
+          135.59
+        ],
+        [
+          134.93,
+          140.11
+        ]
+      ]
+    },
+    {
+      "name": "Beşirli Sahil Blok 1",
+      "height": 20,
+      "style": "residential",
+      "polygon": [
+        [
+          -198.25,
+          61.05
+        ],
+        [
+          -174.62,
+          65.22
+        ],
+        [
+          -177.75,
+          82.95
+        ],
+        [
+          -201.38,
+          78.78
+        ]
+      ]
+    },
+    {
+      "name": "Beşirli Sahil Blok 2",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          -235.62,
+          113.28
+        ],
+        [
+          -209.87,
+          116.9
+        ],
+        [
+          -212.38,
+          134.72
+        ],
+        [
+          -238.13,
+          131.1
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Doğu Blok 1",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          183.87,
+          66.9
+        ],
+        [
+          209.62,
+          63.28
+        ],
+        [
+          212.13,
+          81.1
+        ],
+        [
+          186.38,
+          84.72
+        ]
+      ]
+    },
+    {
+      "name": "Akyazı Doğu Blok 2",
+      "height": 26,
+      "style": "residential",
+      "polygon": [
+        [
+          219.03,
+          119.52
+        ],
+        [
+          246.88,
+          116.59
+        ],
+        [
+          248.97,
+          136.48
+        ],
+        [
+          221.12,
+          139.41
+        ]
+      ]
+    },
+    {
+      "name": "Sahil Sosyal Tesisi",
+      "height": 18,
+      "style": "modern",
+      "polygon": [
+        [
+          239.4,
+          9.86
+        ],
+        [
+          263.34,
+          8.18
+        ],
+        [
+          264.6,
+          26.14
+        ],
+        [
+          240.66,
+          27.82
+        ]
+      ]
+    },
+    {
+      "name": "Karadeniz Deniz Kulübü",
+      "height": 18,
+      "style": "modern",
+      "polygon": [
+        [
+          -259.34,
+          8.18
+        ],
+        [
+          -235.4,
+          9.86
+        ],
+        [
+          -236.66,
+          27.82
+        ],
+        [
+          -260.6,
+          26.14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+/* Adım 3: Neo-Brutalist 2D Stadyum Krokisi & Koltuk Seçimi */
+.stadium-workspace {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.stadium-map-card {
+  position: relative;
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.stadium-svg-wrap {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 8px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.stadium-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.stadium-block {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.stadium-block polygon,
+.stadium-block path {
+  transition: fill 150ms ease, stroke 150ms ease, stroke-width 150ms ease;
+}
+
+.stadium-block:hover polygon,
+.stadium-block:hover path {
+  filter: brightness(1.12);
+  stroke: #000000;
+  stroke-width: 3;
+}
+
+.stadium-block.selected polygon,
+.stadium-block.selected path {
+  stroke: #ffe600;
+  stroke-width: 4;
+}
+
+.stadium-block.sold-out { opacity: 0.42; }
+
+.block-svg-code {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+.block-svg-sub {
+  fill: rgba(255, 255, 255, 0.94);
+  font-size: 9.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.tribune-svg-label {
+  fill: #000000;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Hover Tooltip */
+.map-tooltip {
+  position: absolute;
+  z-index: 25;
+  pointer-events: none;
+  min-width: 230px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  border-radius: 6px;
+  padding: 12px 14px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.map-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tooltip-title { font-family: var(--font-display); font-size: 0.92rem; font-weight: 800; color: #000000; }
+.tooltip-price { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 800; color: #000000; }
+.tooltip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 0.78rem; color: #1e293b; font-weight: 600; }
+.tooltip-grid strong { color: #000000; }
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2.5px solid #000000;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.legend-swatch { width: 13px; height: 13px; border-radius: 3px; border: 2px solid #000000; }
+
+/* Koltuk Seçim & Satın Alma Paneli */
+.seat-panel {
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.block-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.block-meta-pill {
+  background: #7dd3fc;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.block-meta-pill span {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.block-meta-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.pitch-direction {
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #a3e635;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  color: #000000;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.seat-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.seat-row { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 10px; }
+.seat-row-label { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 800; color: #000000; text-align: center; }
+.seat-row-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+
+.seat-btn {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #000000;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.seat-btn.available {
+  background: #bbf7d0;
+  color: #000000;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.seat-btn.available:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+  background: #86efac;
+}
+
+.seat-btn.sold {
+  background: #e2e8f0;
+  color: #64748b;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.seat-btn.selected {
+  background: #ffe600;
+  color: #000000;
+  box-shadow: 3px 3px 0 #000000;
+  transform: scale(1.08);
+}
+
+.selected-seat-footer {
+  padding: 18px;
+  border-radius: 8px;
+  background: #ffe600;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preview-mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 1020px) {
+  .stadium-workspace { grid-template-columns: 1fr; }
+}

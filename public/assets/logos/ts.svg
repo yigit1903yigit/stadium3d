@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <path d="M60 8 L104 28 L96 86 L60 112 L24 86 L16 28 Z" fill="#800020" stroke="#38BDF8" stroke-width="4.5"/>
+  <path d="M60 14 L98 31 L91 83 L60 105 Z" fill="#38BDF8" opacity="0.28"/>
+  <circle cx="60" cy="58" r="23" fill="#800020" stroke="#38BDF8" stroke-width="3"/>
+  <text x="60" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="22">TS</text>
+</svg>

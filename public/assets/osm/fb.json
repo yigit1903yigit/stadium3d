@@ -1,0 +1,424 @@
+{
+  "source": "geo-verified-cache",
+  "stadium": "fb",
+  "center": {
+    "lat": 40.9876,
+    "lng": 29.0369
+  },
+  "buildings": [
+    {
+      "name": "Zühtüpaşa Apt 1",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          -121.42,
+          -133.68
+        ],
+        [
+          -101.47,
+          -132.28
+        ],
+        [
+          -102.58,
+          -116.32
+        ],
+        [
+          -122.53,
+          -117.72
+        ]
+      ]
+    },
+    {
+      "name": "Zühtüpaşa Apt 2",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          -83,
+          -142
+        ],
+        [
+          -61,
+          -142
+        ],
+        [
+          -61,
+          -126
+        ],
+        [
+          -83,
+          -126
+        ]
+      ]
+    },
+    {
+      "name": "Altıyol Blok",
+      "height": 20,
+      "style": "residential",
+      "polygon": [
+        [
+          -38,
+          -146
+        ],
+        [
+          -18,
+          -146
+        ],
+        [
+          -18,
+          -130
+        ],
+        [
+          -38,
+          -130
+        ]
+      ]
+    },
+    {
+      "name": "Hasanpaşa Blok",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          17,
+          -146
+        ],
+        [
+          39,
+          -146
+        ],
+        [
+          39,
+          -130
+        ],
+        [
+          17,
+          -130
+        ]
+      ]
+    },
+    {
+      "name": "Söğütlüçeşme Blok",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          65.47,
+          -139.28
+        ],
+        [
+          85.42,
+          -140.68
+        ],
+        [
+          86.53,
+          -124.72
+        ],
+        [
+          66.58,
+          -123.32
+        ]
+      ]
+    },
+    {
+      "name": "Söğütlüçeşme Plaza",
+      "height": 26,
+      "style": "modern",
+      "polygon": [
+        [
+          105.12,
+          -125.7
+        ],
+        [
+          128.99,
+          -128.21
+        ],
+        [
+          130.88,
+          -110.3
+        ],
+        [
+          107.01,
+          -107.79
+        ]
+      ]
+    },
+    {
+      "name": "Moda Cad. Apt 1",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          -203,
+          -107
+        ],
+        [
+          -181,
+          -107
+        ],
+        [
+          -181,
+          -89
+        ],
+        [
+          -203,
+          -89
+        ]
+      ]
+    },
+    {
+      "name": "Moda Cad. Apt 2",
+      "height": 26,
+      "style": "residential",
+      "polygon": [
+        [
+          -204,
+          -61
+        ],
+        [
+          -184,
+          -61
+        ],
+        [
+          -184,
+          -43
+        ],
+        [
+          -204,
+          -43
+        ]
+      ]
+    },
+    {
+      "name": "Bahariye Blok",
+      "height": 20,
+      "style": "residential",
+      "polygon": [
+        [
+          -205,
+          -13
+        ],
+        [
+          -183,
+          -13
+        ],
+        [
+          -183,
+          5
+        ],
+        [
+          -205,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Kadıköy Çarşı Apt",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          -204,
+          37
+        ],
+        [
+          -184,
+          37
+        ],
+        [
+          -184,
+          55
+        ],
+        [
+          -204,
+          55
+        ]
+      ]
+    },
+    {
+      "name": "Kızıltoprak Apt 1",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          -205,
+          87
+        ],
+        [
+          -183,
+          87
+        ],
+        [
+          -183,
+          105
+        ],
+        [
+          -205,
+          105
+        ]
+      ]
+    },
+    {
+      "name": "Bağdat Cad. Blok 1",
+      "height": 26,
+      "style": "residential",
+      "polygon": [
+        [
+          -198,
+          203
+        ],
+        [
+          -174,
+          203
+        ],
+        [
+          -174,
+          221
+        ],
+        [
+          -198,
+          221
+        ]
+      ]
+    },
+    {
+      "name": "Bağdat Cad. Blok 2",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          -147,
+          205
+        ],
+        [
+          -125,
+          205
+        ],
+        [
+          -125,
+          223
+        ],
+        [
+          -147,
+          223
+        ]
+      ]
+    },
+    {
+      "name": "Bağdat Cad. Blok 3",
+      "height": 28,
+      "style": "residential",
+      "polygon": [
+        [
+          -94,
+          205
+        ],
+        [
+          -70,
+          205
+        ],
+        [
+          -70,
+          223
+        ],
+        [
+          -94,
+          223
+        ]
+      ]
+    },
+    {
+      "name": "Fenerbahçe Apt",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          -35,
+          205
+        ],
+        [
+          -13,
+          205
+        ],
+        [
+          -13,
+          223
+        ],
+        [
+          -35,
+          223
+        ]
+      ]
+    },
+    {
+      "name": "Kalamış Apt 1",
+      "height": 26,
+      "style": "residential",
+      "polygon": [
+        [
+          22,
+          205
+        ],
+        [
+          46,
+          205
+        ],
+        [
+          46,
+          223
+        ],
+        [
+          22,
+          223
+        ]
+      ]
+    },
+    {
+      "name": "Kalamış Apt 2",
+      "height": 24,
+      "style": "residential",
+      "polygon": [
+        [
+          77,
+          205
+        ],
+        [
+          99,
+          205
+        ],
+        [
+          99,
+          223
+        ],
+        [
+          77,
+          223
+        ]
+      ]
+    },
+    {
+      "name": "Yoğurtçu Cad. Apt",
+      "height": 22,
+      "style": "residential",
+      "polygon": [
+        [
+          126,
+          205
+        ],
+        [
+          150,
+          205
+        ],
+        [
+          150,
+          223
+        ],
+        [
+          126,
+          223
+        ]
+      ]
+    }
+  ]
+}

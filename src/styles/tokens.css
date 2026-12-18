@@ -1,0 +1,93 @@
+:root {
+  /* Neo-Brutalist Spor Platformu Paleti (Net Siyah Kenarlıklar + Sert Gölgeler + Canlı Düz Renkler) */
+  --bg-canvas: #f5f2e8;
+  --bg-elevated: #ffffff;
+  --bg-card: #fffdf7;
+  --bg-card-hover: #ffffff;
+  --bg-input: #ffffff;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+
+  /* Neo-Brutalist Canlı Vurgu Renkleri */
+  --nb-yellow: #ffe600;
+  --nb-pink: #ff5c8a;
+  --nb-blue: #7dd3fc;
+  --nb-lime: #a3e635;
+  --nb-border: 3px solid #000000;
+  --nb-shadow: 6px 6px 0 #000000;
+  --nb-shadow-sm: 4px 4px 0 #000000;
+  --nb-shadow-hover: 2px 2px 0 #000000;
+
+  /* Tipografi Hiyerarşisi */
+  --text-primary: #000000;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+
+  /* Anlamsal Renkler */
+  --seat-available: #15803d;
+  --seat-available-bg: #bbf7d0;
+  --seat-sold: #dc2626;
+  --seat-sold-bg: #e2e8f0;
+  --seat-selected: #ffe600;
+  --seat-selected-text: #000000;
+  --status-success: #16a34a;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+
+  /* Dinamik Kulüp Teması */
+  --club-primary: #ffe600;
+  --club-secondary: #000000;
+  --club-accent: #000000;
+  --club-btn-bg: #ffe600;
+  --club-btn-text: #000000;
+  --club-tint: #fff7cc;
+  --club-bg-image: none;
+
+  /* Fontlar: Başlıklarda Space Grotesk 700/800 */
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --shadow-card: 6px 6px 0 #000000;
+}
+
+/* Dinamik Kulüp Temaları — Canlı Neo-Brutalist Kontrast */
+[data-club='gs'] {
+  --club-primary: #a90432;
+  --club-secondary: #fdb912;
+  --club-accent: #a90432;
+  --club-btn-bg: #fdb912;
+  --club-btn-text: #000000;
+  --club-tint: #fff3c4;
+}
+
+[data-club='fb'] {
+  --club-primary: #002d72;
+  --club-secondary: #ffe600;
+  --club-accent: #002d72;
+  --club-btn-bg: #ffe600;
+  --club-btn-text: #000000;
+  --club-tint: #fffbe0;
+}
+
+[data-club='bjk'] {
+  --club-primary: #111111;
+  --club-secondary: #ffffff;
+  --club-accent: #000000;
+  --club-btn-bg: #ffe600;
+  --club-btn-text: #000000;
+  --club-tint: #f3f4f6;
+}
+
+[data-club='ts'] {
+  --club-primary: #800020;
+  --club-secondary: #7dd3fc;
+  --club-accent: #800020;
+  --club-btn-bg: #7dd3fc;
+  --club-btn-text: #000000;
+  --club-tint: #e0f2fe;
+}

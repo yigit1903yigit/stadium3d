@@ -1,0 +1,921 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #111111;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-title,
+.hero-title,
+.panel-title,
+.club-name,
+.kpi-value,
+.login-title,
+.step-title,
+.passolig-match,
+.match-teams {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* === TAM EKRAN 5 KUŞ BAKIŞI STADYUM FOTOĞRAFI & 0.8SN CROSSFADE === */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #111111;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: -1.5%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.bg-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Fotoğrafları net ve canlı bırakan hafif nötr kontrast perdesi */
+.bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 55%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === YİĞİT YÜCE KURT GİRİŞ EKRANI (NEO-BRUTALİST LOGIN GATE) === */
+.login-gate-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(520px, 100%);
+  background: #fffdf7;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 10px 10px 0 #000000;
+  border-radius: 10px;
+  padding: 30px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: #ffe600;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #000000;
+}
+
+.login-badge-tag {
+  padding: 4px 10px;
+  background: #ff5c8a;
+  color: #000000;
+  border: 3px solid #000000;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.login-title {
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #000000;
+}
+
+.login-subtitle {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.login-error-box {
+  padding: 11px 14px;
+  background: #ff5c8a;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.login-submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 20px;
+  font-size: 0.98rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+
+.login-demo-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: #7dd3fc;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  border-radius: 6px;
+}
+
+.login-demo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.login-demo-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #000000;
+}
+
+.login-demo-creds {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.login-demo-creds code {
+  font-family: var(--font-mono);
+  background: #ffffff;
+  border: 2px solid #000000;
+  padding: 1px 6px;
+  font-weight: 800;
+}
+
+.login-autofill-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 9px 14px !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+}
+
+/* Gerçek Kulüp Armaları */
+.club-logo {
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.club-logo--xs { width: 22px; height: 22px; }
+.club-logo--sm { width: 30px; height: 30px; }
+.club-logo--md { width: 52px; height: 52px; }
+.club-logo--lg { width: 68px; height: 68px; }
+
+/* Üst Navigasyon — Neo-Brutalist */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fffdf7;
+  border-bottom: 3px solid #000000;
+}
+
+.navbar-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  background: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #ffe600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+  color: #000000;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.nav-tab:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+  background: #7dd3fc;
+}
+
+.nav-tab.active {
+  background: #ffe600;
+  color: #000000;
+}
+
+.nav-pill-count {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #000000;
+  color: #ffe600;
+}
+
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-club-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #7dd3fc;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.nav-user-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffe600;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.nav-user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  border: 2px solid #000000;
+}
+
+.nav-logout-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ff5c8a;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  transition: transform 110ms ease, box-shadow 110ms ease;
+}
+
+.nav-logout-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+/* === CANLI MAÇ GÜNÜ BİLGİ ŞERİDİ (NEO-BRUTALİST) === */
+.matchday-strip {
+  position: relative;
+  z-index: 35;
+  background: #ffe600;
+  border-bottom: 3px solid #000000;
+  overflow: hidden;
+}
+
+.matchday-strip-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.matchday-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.matchday-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5c8a;
+  border: 2px solid #000000;
+  animation: livePulse 1.4s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+.matchday-live-badge {
+  padding: 2px 8px;
+  background: #000000;
+  color: #ffe600;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.matchday-derby-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.matchday-countdown {
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  border-radius: 5px;
+  padding: 3px 9px;
+}
+
+.matchday-cd-label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #000000;
+}
+
+.matchday-cd-cells {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+}
+
+.cd-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: #000000;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 0.76rem;
+}
+
+.cd-cell small {
+  font-size: 0.58rem;
+  color: #ffe600;
+  font-weight: 800;
+}
+
+.cd-cell.cd-sec {
+  background: #ff5c8a;
+  color: #000000;
+}
+
+.cd-cell.cd-sec small {
+  color: #000000;
+}
+
+.cd-sep {
+  color: #000000;
+  font-weight: 900;
+}
+
+.matchday-weather {
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.weather-icon { font-size: 0.95rem; }
+.weather-temp { font-family: var(--font-mono); font-weight: 800; color: #000000; }
+.weather-desc { color: #1e293b; font-size: 0.74rem; font-weight: 700; }
+
+.fans-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: #7dd3fc;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  color: #000000;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.fans-pill strong { font-family: var(--font-mono); color: #000000; }
+.fans-pulse { width: 7px; height: 7px; border-radius: 50%; background: #000000; }
+
+.matchday-occupancy {
+  min-width: 152px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  border-radius: 5px;
+  padding: 4px 8px;
+}
+
+.occ-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.occ-val {
+  font-family: var(--font-mono);
+  color: #000000;
+  font-weight: 900;
+}
+
+.occ-bar-track {
+  height: 7px;
+  border: 2px solid #000000;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.occ-bar-fill {
+  height: 100%;
+  background: #a3e635;
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ana İçerik */
+.main-content {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  flex: 1;
+}
+
+/* Neo-Brutalist Hero */
+.section-hero {
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #000000;
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: #ffe600;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #000000;
+}
+
+.hero-desc {
+  color: #1e293b;
+  font-size: 0.96rem;
+  font-weight: 500;
+  max-width: 700px;
+  margin-top: 8px;
+}
+
+/* 3 Adım Çubuğu — Neo-Brutalist */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  text-align: left;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.step-item.clickable:hover:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000000;
+  background: #7dd3fc;
+}
+
+.step-item.active {
+  background: #ffe600;
+}
+
+.step-item.done {
+  background: #a3e635;
+}
+
+.step-item:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: #000000;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.step-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1e293b;
+}
+
+.step-title {
+  font-size: 0.96rem;
+  color: #000000;
+}
+
+/* === NEO-BRUTALİST BUTON SİSTEMİ (6px gölge -> hover 2px + translate 4px,4px) === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--club-btn-bg, #ffe600);
+  color: var(--club-btn-text, #000000);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #000000;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #7dd3fc;
+}
+
+.btn-3d {
+  background: #ff5c8a;
+  color: #000000;
+  padding: 12px 20px;
+}
+
+.btn-3d:hover:not(:disabled) {
+  background: #ffe600;
+}
+
+/* Neo-Brutalist Panel */
+.panel {
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 10px;
+  padding: 26px 28px;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel-title {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.panel-subtitle {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #334155;
+  margin-top: 3px;
+}
+
+/* Yükleme & Boş Durum */
+.loading-box,
+.empty-state {
+  text-align: center;
+  padding: 48px 26px;
+  color: #000000;
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 10px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 4px solid #e2e8f0;
+  border-top-color: #000000;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast Bildirimleri */
+.toast-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.toast {
+  padding: 13px 18px;
+  border-radius: 8px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  animation: slideUp 180ms ease;
+}
+
+.toast.error {
+  background: #ff5c8a;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffdf7;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 10px 10px 0 #000000;
+  border-radius: 10px;
+  padding: 26px;
+}
+
+.footer {
+  border-top: 3px solid #000000;
+  background: #fffdf7;
+  padding: 18px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+@media (max-width: 860px) {
+  .navbar-inner { padding: 12px 16px; }
+  .main-content { padding: 22px 16px 56px; }
+  .nav-club-indicator { display: none; }
+  .stepper { grid-template-columns: 1fr; }
+}

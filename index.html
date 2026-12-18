@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassoStad 3D — İnteraktif Stadyum Biletleme ve 3D Deneyim</title>
+    <meta
+      name="description"
+      content="Türkiye'nin 4 büyük futbol kulübü için interaktif stadyum biletleme, canlı koltuk görüşü ve 3D deneyim platformu."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="bg-stage" class="bg-stage" aria-hidden="true">
+      <div id="bg-layer-a" class="bg-layer is-active"></div>
+      <div id="bg-layer-b" class="bg-layer"></div>
+      <div class="bg-scrim"></div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

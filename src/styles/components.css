@@ -1,0 +1,567 @@
+/* Adım 1: Neo-Brutalist 4 Büyük Kulüp Kartları (3D Tilt + Sert Gölge) */
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.club-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, background 140ms ease;
+}
+
+.club-card.is-tilting {
+  transition: transform 80ms linear, box-shadow 140ms ease, background 140ms ease;
+}
+
+.club-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--card-primary) 50%, var(--card-secondary) 50%);
+  border-bottom: 3px solid #000000;
+}
+
+.club-card:hover {
+  background: #ffffff;
+  box-shadow: 10px 10px 0 #000000;
+}
+
+.club-card.selected {
+  background: #ffe600;
+}
+
+.club-crest-wrap {
+  width: 86px;
+  height: 86px;
+  margin-top: 6px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  padding: 10px;
+  transition: transform 220ms ease;
+}
+
+.club-card:hover .club-crest-wrap {
+  transform: translateZ(20px) scale(1.06);
+}
+
+.club-name {
+  font-size: 1.32rem;
+  letter-spacing: -0.025em;
+  color: #000000;
+}
+
+.club-stadium {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 3px;
+}
+
+.club-city-tag {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 5px;
+  background: var(--card-primary);
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  color: #ffffff;
+}
+
+/* Adım 2: Neo-Brutalist Maç Kartları */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.match-card {
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.match-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.match-card.selected {
+  background: #ffe600;
+}
+
+.match-league {
+  display: inline-block;
+  padding: 3px 9px;
+  background: #7dd3fc;
+  border: 2px solid #000000;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.match-teams {
+  font-size: 1.08rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #000000;
+}
+
+.match-team-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.match-vs {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ff5c8a;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+.match-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Adım 3: Form Elemanları */
+.inline-checkout-box {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  color: #000000;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.form-input:focus {
+  outline: none;
+  background: #fffbeb;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.form-error {
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: #ff5c8a;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* === DİJİTAL PASSOLİG MAÇ BİLETİ (NEO-BRUTALİST + TIRTIKLI KENAR + EĞİK DAMGA) === */
+.passolig-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.passolig-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: visible;
+  background: #fffdf7;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #000000;
+}
+
+/* Tırtıklı Bilet Kenarı (Sağ ve Sol Kenar Çentikleri) */
+.passolig-card::before,
+.passolig-card::after {
+  content: '';
+  position: absolute;
+  top: 56px;
+  bottom: 14px;
+  width: 14px;
+  pointer-events: none;
+  z-index: 4;
+  background-image: radial-gradient(circle at center, #000000 5px, transparent 5.5px);
+  background-size: 14px 20px;
+  background-repeat: repeat-y;
+}
+
+.passolig-card::before {
+  left: -8px;
+}
+
+.passolig-card::after {
+  right: -8px;
+}
+
+/* Eğik Kalın Siyah ONAYLANDI • MAÇ GÜNÜ Damgası */
+.passolig-stamp {
+  position: absolute;
+  top: 66px;
+  right: 26%;
+  transform: rotate(-7deg);
+  z-index: 6;
+  pointer-events: none;
+  padding: 5px 14px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.passolig-header {
+  padding: 16px 26px;
+  background: var(--ticket-primary, #000000);
+  color: #ffffff;
+  border-bottom: 3px solid #000000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.passolig-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.passolig-chip {
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #ffe600;
+  border: 2.5px solid #000000;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.passolig-body {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+}
+
+.passolig-details {
+  padding: 26px 28px;
+  border-right: 3px dashed #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.passolig-match {
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #000000;
+}
+
+.passolig-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.passolig-spec {
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.passolig-spec-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+.passolig-spec-val {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.passolig-holder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 2.5px solid #000000;
+  font-size: 0.86rem;
+  color: #000000;
+}
+
+.passolig-qr-pane {
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #7dd3fc;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 6px;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.qr-frame img {
+  display: block;
+  width: 152px;
+  height: 152px;
+}
+
+.ticket-code-mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #000000;
+  text-align: center;
+  word-break: break-all;
+}
+
+.passolig-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* === BİLETLERİM LİSTESİ (NEO-BRUTALİST TIRTIKLI BİLET KARTLARI) === */
+.tickets-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 800;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.filter-pill:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.filter-pill.active {
+  background: #ffe600;
+  color: #000000;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.ticket-list-card {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-left: 8px solid var(--ticket-accent, #ffe600);
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #000000;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+/* Tırtıklı bilet sağ çentik şeridi */
+.ticket-list-card::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: -7px;
+  width: 12px;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, #000000 4px, transparent 4.5px);
+  background-size: 12px 18px;
+  background-repeat: repeat-y;
+}
+
+.ticket-list-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.ticket-mini-stamp {
+  align-self: flex-start;
+  transform: rotate(-3deg);
+  padding: 2px 10px;
+  background: #ffe600;
+  border: 2.5px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #000000;
+}
+
+.ticket-mine-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #a3e635;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+@media (max-width: 1100px) {
+  .club-grid { grid-template-columns: repeat(2, 1fr); }
+  .match-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 780px) {
+  .club-grid,
+  .match-grid,
+  .passolig-body,
+  .tickets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .passolig-stamp {
+    top: 14px;
+    right: 16px;
+  }
+
+  .passolig-details {
+    border-right: none;
+    border-bottom: 3px dashed #000000;
+  }
+
+  .passolig-specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

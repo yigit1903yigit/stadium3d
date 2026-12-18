@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="54" fill="#002D72" stroke="#FFED00" stroke-width="5"/>
+  <circle cx="60" cy="60" r="44" fill="#FFFFFF"/>
+  <path d="M22 60 A38 38 0 0 1 98 60 Z" fill="#002D72"/>
+  <path d="M22 60 A38 38 0 0 0 98 60 Z" fill="#FFED00"/>
+  <circle cx="60" cy="60" r="22" fill="#002D72" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="60" y="67" text-anchor="middle" fill="#FFED00" font-family="Inter, sans-serif" font-weight="800" font-size="22">FB</text>
+</svg>

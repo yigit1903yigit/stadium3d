@@ -1,0 +1,2703 @@
+/* Tam Ekran 3D Stadyum, GTA HUD, GSAP Kuş Bakışı & Koltuk Kıyaslama */
+.scene3d-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #070b18;
+  overflow: hidden;
+  user-select: none;
+}
+
+.scene3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.scene3d-canvas-host:active {
+  cursor: grabbing;
+}
+
+/* GSAP ScrollTrigger için görünmez tam ekran kaydırma katmanı (yalnızca Kuş Bakışı modunda aktif) */
+.aerial-scroller {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+  scrollbar-width: none;
+}
+
+.aerial-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.aerial-scroller.active {
+  display: block;
+}
+
+.aerial-scroll-track {
+  width: 100%;
+  height: 440vh;
+  pointer-events: none;
+}
+
+.scene3d-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.hud-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hud-card {
+  pointer-events: auto;
+  background: rgba(11, 14, 20, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #f3f5f8;
+}
+
+.hud-stadium-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 390px;
+}
+
+.hud-stadium-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-stadium-sub {
+  font-size: 0.72rem;
+  color: #9aa3b2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-top-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud-scarf-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(11, 14, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 4px 5px;
+}
+
+.hud-scarf-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #9aa3b2;
+  padding: 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hud-scarf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  border: 1px solid transparent;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.hud-scarf-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-scarf-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(19, 23, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f3f5f8;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.hud-btn:hover {
+  background: rgba(30, 37, 54, 0.96);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.hud-btn.active {
+  background: #eab308;
+  color: #0b0e14;
+  border-color: #fef08a;
+}
+
+.hud-btn-derby.night-active {
+  background: #172038;
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fde047;
+}
+
+.hud-btn-exit {
+  background: #f3f5f8;
+  color: #0b0e14;
+  border-color: #ffffff;
+}
+
+.hud-btn-exit:hover {
+  background: #ffffff;
+}
+
+.hud-shortcut {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+/* Orta Etkileşim Uyarıları ([E], [F], Yanlış Kapı) */
+.hud-center-prompts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: auto;
+  margin-top: auto;
+  padding-top: 26vh;
+}
+
+.hud-prompt-pill {
+  pointer-events: auto;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: rgba(11, 14, 20, 0.92);
+  border: 1px solid #eab308;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.hud-prompt-pill.visible {
+  display: inline-flex;
+}
+
+.hud-prompt-pill.warning {
+  border-color: #ef4444;
+  background: rgba(45, 12, 16, 0.92);
+  color: #fecaca;
+  cursor: default;
+}
+
+.hud-keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #eab308;
+  color: #0b0e14;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* === GSAP KUŞ BAKIŞI AŞAMA KARTI & SAĞ DİKEY İLERLEME ÇUBUĞU === */
+.aerial-stage-card {
+  position: absolute;
+  left: 22px;
+  bottom: 24px;
+  z-index: 16;
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  width: min(440px, calc(100vw - 110px));
+  background: rgba(11, 14, 20, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid #eab308;
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.aerial-stage-card.visible {
+  display: flex;
+}
+
+.aerial-stage-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #eab308;
+}
+
+.aerial-stage-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.aerial-stage-sub {
+  font-size: 0.8rem;
+  color: #9aa3b2;
+}
+
+.aerial-stage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  flex-wrap: wrap;
+}
+
+.aerial-scroll-hint {
+  font-size: 0.73rem;
+  color: #9aa3b2;
+}
+
+/* Sağda 4 Aşamalı İnce Dikey İlerleme Çubuğu */
+.aerial-rail {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 18;
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.aerial-rail.visible {
+  display: flex;
+}
+
+/* 1366x768 ekranlarda %100 koltuk kartı açıldığında dikey çubuğu yukarı kaydır */
+.aerial-rail.avoid-pov-card {
+  top: 74px;
+  transform: none;
+}
+
+.aerial-rail.avoid-pov-card .aerial-rail-inner {
+  height: 158px;
+}
+
+/* Sağ Üst Kontroller Rehberi Kartı (Tuşlar ?) */
+.hud-shortcuts-popover {
+  position: absolute;
+  top: 66px;
+  right: 20px;
+  z-index: 30;
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 274px;
+  background: rgba(11, 14, 20, 0.95);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 2px solid #eab308;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+.hud-shortcuts-popover.visible {
+  display: flex;
+}
+
+.hud-shortcuts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #eab308;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.hud-shortcuts-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-shortcuts-list kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  min-width: 52px;
+  text-align: center;
+}
+
+.aerial-rail-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 248px;
+  padding: 4px 0;
+}
+
+.aerial-rail-track {
+  position: absolute;
+  right: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.aerial-rail-fill {
+  width: 100%;
+  height: 0%;
+  background: #eab308;
+  border-radius: 99px;
+}
+
+.aerial-stage-dot {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 0;
+  color: #9aa3b2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: color 160ms ease;
+}
+
+.aerial-stage-dot:hover {
+  color: #ffffff;
+}
+
+.aerial-stage-dot-label {
+  background: rgba(11, 14, 20, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.aerial-stage-dot-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #131722;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #cbd5e1;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.aerial-stage-dot.passed .aerial-stage-dot-circle {
+  border-color: #eab308;
+  color: #fde047;
+}
+
+.aerial-stage-dot.active .aerial-stage-dot-label {
+  border-color: rgba(234, 179, 8, 0.6);
+  color: #ffffff;
+}
+
+.aerial-stage-dot.active .aerial-stage-dot-circle {
+  background: #eab308;
+  border-color: #fef08a;
+  color: #0b0e14;
+  transform: scale(1.12);
+}
+
+/* === İNSAN GÖZÜ KOLTUK GÖRÜŞ BİLGİ KARTI & HIZLI BLOK KIYASLAMA === */
+.seat-pov-card {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  width: min(370px, calc(100vw - 44px));
+  background: rgba(11, 14, 20, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 3px solid #eab308;
+  border-radius: 12px;
+  padding: 15px 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+}
+
+.seat-pov-card.visible {
+  display: flex;
+}
+
+.seat-pov-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.seat-pov-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9aa3b2;
+}
+
+.seat-pov-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.seat-pov-gate {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.seat-quality-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.seat-quality-score {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #4ade80;
+}
+
+.seat-pov-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.seat-pov-metric {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 7px 9px;
+}
+
+.seat-pov-metric span {
+  display: block;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa3b2;
+}
+
+.seat-pov-metric strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.block-compare-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+}
+
+.block-compare-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9aa3b2;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.block-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  max-height: 132px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.block-compare-btn {
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.block-compare-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.block-compare-btn.active {
+  background: #eab308;
+  border-color: #fef08a;
+  color: #0b0e14;
+  font-weight: 800;
+}
+
+.seat-pov-footer {
+  display: flex;
+  gap: 7px;
+}
+
+/* Alt Bar: Sol Alt GTA Minimap + Orta Kontroller + Sağ Alt Bölge Etiketi */
+.hud-bottom-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud-bottom-bar.hidden {
+  display: none;
+}
+
+.minimap-container {
+  pointer-events: auto;
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: rgba(11, 14, 20, 0.88);
+  border: 2.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.minimap-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud-controls-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 13px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: rgba(11, 14, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.hud-controls-legend kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-right: 4px;
+}
+
+.hud-zone-badge {
+  pointer-events: auto;
+  min-width: 240px;
+  text-align: right;
+  background: rgba(11, 14, 20, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 3px solid #eab308;
+  border-radius: 9px;
+  padding: 11px 15px;
+}
+
+.hud-zone-eyebrow {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9aa3b2;
+}
+
+.hud-zone-text {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.hud-zone-target {
+  font-size: 0.74rem;
+  color: #eab308;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+/* 3D Mod Seçici Modalı (Neo-Brutalist Kartlar) */
+.mode-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.mode-picker-card {
+  text-align: left;
+  padding: 20px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.mode-picker-card:hover {
+  background: #ffe600;
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.mode-picker-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #7dd3fc;
+  border: 2px solid #000000;
+  color: #000000;
+}
+
+.mode-picker-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.mode-picker-desc {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.45;
+}
+
+@media (max-width: 1440px) {
+  .minimap-container {
+    width: 152px;
+    height: 152px;
+  }
+  .seat-pov-card {
+    width: 344px;
+    padding: 13px 14px;
+    gap: 10px;
+  }
+  .hud-stadium-info {
+    max-width: 310px;
+  }
+}
+
+@media (max-width: 820px) {
+  .hud-controls-legend {
+    display: none;
+  }
+  .minimap-container {
+    width: 132px;
+    height: 132px;
+  }
+  .hud-zone-badge {
+    min-width: 170px;
+  }
+  .mode-picker-grid {
+    grid-template-columns: 1fr;
+  }
+  .aerial-rail {
+    right: 10px;
+  }
+  .aerial-stage-dot-label {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   YENİ 3D OYUNLAŞTIRMA HUD STİLLERİ
+   (Görev Sistemi, Kupa Avı, Araba Hız Göstergesi, Store Vitrini, Gol Şovu)
+   ===================================================================== */
+
+/* === 1. SÜRELİ "MAÇA YETİŞ!" GÖREV SİSTEMİ === */
+.mission-hud-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.mission-hud-wrap.is-hidden {
+  display: none;
+}
+
+.mission-timer-pill {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(11, 14, 22, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+.mission-timer-pill.is-collapsed {
+  display: none;
+}
+
+.mission-timer-pill.warn {
+  border-color: #f59e0b;
+  background: rgba(38, 22, 8, 0.9);
+}
+
+.mission-timer-pill.urgent {
+  border-color: #ef4444;
+  background: rgba(54, 12, 16, 0.92);
+  animation: urgentPulse 0.9s infinite;
+}
+
+.mission-timer-pill.done {
+  border-color: #22c55e;
+  background: rgba(10, 38, 22, 0.9);
+}
+
+@keyframes urgentPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+.mission-timer-label {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.mission-timer-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.mission-timer-pill.urgent .mission-timer-val {
+  color: #fca5a5;
+}
+
+.mission-timer-pill.done .mission-timer-val {
+  color: #4ade80;
+}
+
+.mission-panel {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  width: 288px;
+  pointer-events: auto;
+  background: rgba(11, 14, 22, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #eab308;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mission-panel.is-collapsed {
+  display: none;
+}
+
+.mission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mission-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mission-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.85);
+}
+
+.mission-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.mission-toggle-btn {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 3px 8px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.mission-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.mission-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.mission-item.active {
+  background: rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.42);
+}
+
+.mission-item.done {
+  background: rgba(34, 197, 94, 0.09);
+  border-color: rgba(34, 197, 94, 0.3);
+  opacity: 0.78;
+}
+
+.mission-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.mission-item.active .mission-check {
+  background: #eab308;
+  color: #0b0e14;
+}
+
+.mission-item.done .mission-check {
+  background: #22c55e;
+  color: #0b0e14;
+}
+
+.mission-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-item-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.mission-item.done .mission-item-title {
+  text-decoration: line-through;
+  color: #86efac;
+}
+
+.mission-item-desc {
+  font-size: 0.69rem;
+  color: #94a3b8;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.mission-item-desc kbd {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.mission-skip-btn {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #94a3b8;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mission-skip-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mission-item.done .mission-skip-btn {
+  display: none;
+}
+
+.mission-footer-expired {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(239, 68, 68, 0.35);
+  font-size: 0.72rem;
+  color: #fecaca;
+}
+
+.mission-footer-expired.visible {
+  display: flex;
+}
+
+.mission-retry-btn {
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #eab308;
+  color: #0b0e14;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.mission-restore-btn {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  pointer-events: auto;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(11, 14, 22, 0.88);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  color: #fde047;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.mission-restore-btn.visible {
+  display: inline-flex;
+}
+
+.mission-complete-banner {
+  position: absolute;
+  top: 126px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  padding: 18px 34px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(11, 15, 25, 0.96), rgba(22, 32, 54, 0.95));
+  border: 2px solid #facc15;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.7), 0 0 36px rgba(250, 204, 21, 0.28);
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 32;
+}
+
+.mission-complete-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.mission-banner-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #4ade80;
+}
+
+.mission-banner-title {
+  font-size: clamp(1.05rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  color: #facc15;
+  margin-top: 4px;
+}
+
+.mission-banner-sub {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  margin-top: 4px;
+}
+
+.mission-confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+  z-index: 31;
+}
+
+.mission-confetti-canvas.active {
+  display: block;
+}
+
+/* === 2. GİZLİ "KUPA / YILDIZ" AVI & VIP LOCA ÖDÜLÜ === */
+.collectibles-hud {
+  position: absolute;
+  top: 70px;
+  right: 320px;
+  z-index: 16;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.collectibles-hud.is-hidden {
+  display: none;
+}
+
+.trophy-counter-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(11, 14, 22, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.trophy-counter-pill.pop {
+  animation: trophyPop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes trophyPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); border-color: #fde047; }
+  100% { transform: scale(1); }
+}
+
+.trophy-counter-pill.completed {
+  background: linear-gradient(90deg, rgba(161, 98, 7, 0.92), rgba(202, 138, 4, 0.92));
+  border-color: #fef08a;
+  color: #ffffff;
+}
+
+.trophy-label {
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+}
+
+.trophy-counter-pill.completed .trophy-label {
+  color: #fef9c3;
+}
+
+.trophy-count {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #facc15;
+}
+
+.trophy-counter-pill.completed .trophy-count {
+  color: #ffffff;
+}
+
+.vip-loca-unlock-btn {
+  pointer-events: auto;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0b0e14;
+  font-size: 0.77rem;
+  font-weight: 900;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.45);
+  border: 1px solid #fef08a;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.vip-loca-unlock-btn.visible {
+  display: inline-flex;
+}
+
+.vip-loca-unlock-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.collectible-toast {
+  position: fixed;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(15, 22, 36, 0.94);
+  border: 1px solid #facc15;
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transition: opacity 200ms ease, transform 220ms ease;
+  z-index: 33;
+}
+
+.collectible-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.vip-reward-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: rgba(11, 15, 25, 0.96);
+  backdrop-filter: blur(18px);
+  border: 2px solid #facc15;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78), 0 0 42px rgba(250, 204, 21, 0.25);
+  text-align: center;
+  z-index: 38;
+  transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vip-reward-banner.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.vip-reward-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #facc15;
+}
+
+.vip-reward-title {
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 6px;
+}
+
+.vip-reward-sub {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+.vip-reward-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.vip-reward-cta {
+  padding: 10px 18px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0b0e14;
+  font-weight: 900;
+  font-size: 0.86rem;
+}
+
+.vip-reward-close {
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+/* === 3. TARAFTAR ARABASI SÜRÜŞ HIZ GÖSTERGESİ === */
+.vehicle-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 18;
+  pointer-events: none;
+  display: none;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.vehicle-hud.visible {
+  display: flex;
+}
+
+.vehicle-speedo-card {
+  pointer-events: auto;
+  min-width: 220px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(11, 14, 22, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 3px solid #38bdf8;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+}
+
+.vehicle-speedo-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.vehicle-gear {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 0.86rem;
+}
+
+.vehicle-speed-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.vehicle-speed-readout strong {
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.vehicle-speed-readout span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.vehicle-rpm-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.vehicle-rpm-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #facc15, #ef4444);
+  transition: width 60ms linear;
+}
+
+.vehicle-controls-row {
+  display: flex;
+  gap: 10px;
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.vehicle-controls-row kbd {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.vehicle-exit-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(11, 14, 22, 0.92);
+  border: 1px solid #eab308;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.vehicle-exit-btn:hover {
+  background: rgba(24, 31, 48, 0.96);
+}
+
+/* === 4. İNTERAKTİF STORE GİYİM VİTRİNİ & KÖFTECİ TURBO BUFF === */
+.booths-hud-root {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.store-showcase-panel {
+  position: absolute;
+  top: 72px;
+  right: 20px;
+  bottom: 24px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(11, 15, 25, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid #38bdf8;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  overflow-y: auto;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.store-showcase-panel.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.store-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.store-panel-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+}
+
+.store-panel-title {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.store-panel-sub {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.store-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-weight: 800;
+}
+
+.store-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.store-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.store-section-label {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #cbd5e1;
+}
+
+.store-option-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.store-option-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.store-option-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.store-opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 0.73rem;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.store-opt-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+.store-opt-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+}
+
+.store-opt-icon {
+  font-size: 1.15rem;
+}
+
+.store-panel-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.store-live-note {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.store-done-btn {
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: #eab308;
+  color: #0b0e14;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.turbo-buff-badge {
+  position: absolute;
+  left: 20px;
+  top: 76px;
+  width: 214px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(22, 14, 8, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid #f97316;
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.3);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.turbo-buff-badge.visible {
+  display: flex;
+}
+
+.turbo-buff-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+}
+
+.turbo-buff-title {
+  font-weight: 900;
+  color: #fdba74;
+}
+
+.turbo-buff-sec {
+  font-family: var(--font-mono);
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.turbo-buff-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.turbo-buff-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f97316, #facc15);
+}
+
+.booth-toast {
+  position: fixed;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  opacity: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(22, 15, 9, 0.95);
+  border: 1px solid #f97316;
+  color: #ffedd5;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: opacity 200ms ease, transform 220ms ease;
+}
+
+.booth-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* === 5. [G] GOL SEVİNCİ & KOREOGRAFİ ŞOVU === */
+.matchshow-bottom-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 22;
+  pointer-events: none;
+  display: none;
+}
+
+.matchshow-bottom-bar.visible {
+  display: flex;
+}
+
+.goal-choreo-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 22, 36, 0.94), rgba(28, 36, 58, 0.94));
+  border: 2px solid #facc15;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 900;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(250, 204, 21, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.goal-choreo-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 32px rgba(250, 204, 21, 0.42);
+}
+
+.goal-flash-banner {
+  position: absolute;
+  top: 128px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.84);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  text-align: center;
+  padding: 14px 38px;
+  border-radius: 16px;
+  background: rgba(10, 14, 24, 0.88);
+  border: 2px solid #facc15;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.7), 0 0 40px rgba(250, 204, 21, 0.35);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.goal-flash-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.goal-flash-text {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #facc15;
+  text-shadow: 0 0 22px rgba(250, 204, 21, 0.75);
+  line-height: 1.05;
+  animation: goalPulse 0.6s infinite alternate;
+}
+
+@keyframes goalPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.goal-flash-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 4px;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 1180px) {
+  .collectibles-hud {
+    right: 20px;
+    top: 325px;
+  }
+}
+
+@media (max-width: 820px) {
+  .mission-panel {
+    width: 242px;
+    right: 10px;
+  }
+  .vehicle-hud {
+    bottom: 14px;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* === SADE ÜST BAR (YALNIZCA SAĞ ÜST "← GERİ / ÇIK"), TPS/FPS GEÇİŞİ & BESTE BALONCUKLARI === */
+.hud-top-bar--minimal {
+  justify-content: flex-end;
+}
+
+.hud-btn-exit-clean {
+  pointer-events: auto;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.hud-btn-exit-clean:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.32);
+}
+
+.hud-bottom-right-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.hud-cam-toggle-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.hud-cam-toggle-btn:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.hud-cam-toggle-btn.fps-active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #eab308;
+}
+
+.cam-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.hud-cam-toggle-btn.fps-active .cam-pill-dot {
+  background: #facc15;
+}
+
+/* Stadyum İçi Kulüp Beste / Tezahürat Baloncuğu */
+.tribune-chant-bubble {
+  position: absolute;
+  top: 72px;
+  left: 22px;
+  z-index: 21;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #eab308;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 260ms ease, transform 280ms ease;
+}
+
+.tribune-chant-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dış Meydan / Park Taraftar NPC Beste Baloncuğu (3D Projeksiyonlu) */
+.npc-chant-bubble {
+  position: absolute;
+  z-index: 14;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.npc-chant-bubble.visible {
+  opacity: 1;
+}
+
+/* === NEO-BRUTALİST SESLİ BESTE ALTYAZI ŞERİDİ & BESTE SÖYLE BUTONU === */
+.matchshow-bottom-bar {
+  gap: 12px;
+  align-items: center;
+}
+
+.chant-sing-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.chant-sing-btn:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000000;
+  background: #7dd3fc;
+}
+
+.chant-subtitle-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 34;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  max-width: min(760px, calc(100vw - 36px));
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: var(--chant-accent, #ffe600);
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chant-subtitle-bar.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.chant-sub-club {
+  padding: 2px 9px;
+  background: #000000;
+  color: #ffe600;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.chant-sub-lyrics {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.chant-sub-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.chant-sub-hint kbd {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 800;
+}
+
+/* ============================================================================
+   5 BÜYÜK AÇIK DÜNYA YÜKSELTMESİ — NET TİPOGRAFİ (Space Grotesk + Inter) & NEO-BRUTALİST HUD
+   ============================================================================ */
+.scene3d-overlay {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- 1. ÇOKLU KAMERA AÇILARI SEÇİCİSİ (SAĞ ALT KOMPAKT DOCK) --- */
+.cam-modes-dock {
+  position: absolute;
+  right: 20px;
+  bottom: 122px;
+  z-index: 23;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.cam-modes-dock.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.cam-modes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cam-modes-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: 0.01em;
+}
+
+.cam-modes-hint {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.cam-modes-hint kbd {
+  background: #ffe600;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-weight: 800;
+}
+
+.cam-modes-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cam-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: #f8fafc;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 5px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 #000000;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
+}
+
+.cam-mode-chip:hover {
+  background: #7dd3fc;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.cam-mode-chip.active {
+  background: #ffe600;
+  color: #000000;
+  font-weight: 800;
+}
+
+.cam-chip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+/* --- 2. GİRİLEBİLİR BİNA İÇ MEKÂNLARI --- */
+.building-fade-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: #090b10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.building-fade-curtain.active {
+  opacity: 1;
+}
+
+.building-interior-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 26;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+}
+
+.building-interior-badge.visible {
+  display: inline-flex;
+}
+
+.bi-tag {
+  padding: 2px 7px;
+  background: #000000;
+  color: #ffe600;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.bi-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.bi-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.bi-hint kbd {
+  background: #ffffff;
+  border: 2px solid #000000;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 800;
+}
+
+.interior-npc-bubble {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 7px 14px;
+}
+
+/* --- 3. DIŞARIDAKİ İNSANLARLA İNTERAKTİF SOHBET PANELİ ([T] KONUŞ) --- */
+.npc-dialogue-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(20px);
+  width: min(760px, calc(100vw - 32px));
+  z-index: 36;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #000000;
+  border-radius: 10px;
+  line-height: 1.45;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.npc-dialogue-panel.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.npc-dlg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #000000;
+}
+
+.npc-dlg-speaker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.npc-dlg-badge {
+  padding: 3px 9px;
+  background: #ffe600;
+  color: #000000;
+  border: 2px solid #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.npc-dlg-badge.is-scalper {
+  background: #ff5c8a;
+  color: #000000;
+}
+
+.npc-dlg-name {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.npc-dlg-close {
+  padding: 6px 13px;
+  background: #ff5c8a;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.npc-dlg-close:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.npc-dlg-bubble {
+  padding: 12px 15px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 2px solid #000000;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.npc-dlg-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 9px;
+}
+
+.npc-dlg-opt-btn {
+  text-align: left;
+  padding: 10px 13px;
+  background: #7dd3fc;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
+}
+
+.npc-dlg-opt-btn:hover {
+  background: #ffe600;
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.npc-dlg-opt-btn.is-accent {
+  background: #ffe600;
+}
+
+/* --- 4. TRİBÜN PUB DALGALANMA EFEKTİ & SAHA DIŞI ETKİNLİKLER --- */
+.scene3d-canvas-host.scene-tipsy-wave {
+  animation: pubTipsyWave 2.4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes pubTipsyWave {
+  0% {
+    filter: blur(0.6px) saturate(1.18) hue-rotate(-5deg);
+    transform: scale(1.02) rotate(-0.85deg) skewX(-0.6deg);
+  }
+  25% {
+    filter: blur(1.5px) saturate(1.28) hue-rotate(8deg);
+    transform: scale(1.032) rotate(0.95deg) skewX(0.9deg);
+  }
+  50% {
+    filter: blur(0.9px) saturate(1.22) hue-rotate(-7deg);
+    transform: scale(1.022) rotate(-0.65deg) skewX(-0.8deg);
+  }
+  75% {
+    filter: blur(1.4px) saturate(1.26) hue-rotate(6deg);
+    transform: scale(1.03) rotate(0.75deg) skewX(0.7deg);
+  }
+  100% {
+    filter: blur(0.6px) saturate(1.18) hue-rotate(-5deg);
+    transform: scale(1.02) rotate(-0.85deg) skewX(-0.6deg);
+  }
+}
+
+.activity-tipsy-badge {
+  position: absolute;
+  left: 20px;
+  top: 152px;
+  z-index: 26;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  background: #ff5c8a;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.activity-tipsy-badge.visible {
+  display: inline-flex;
+}
+
+.activity-tipsy-badge small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #ffffff;
+  padding: 2px 6px;
+  border: 2px solid #000000;
+  border-radius: 4px;
+}
+
+.activity-penalty-badge {
+  position: absolute;
+  left: 20px;
+  top: 206px;
+  z-index: 25;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.activity-penalty-badge.visible {
+  display: inline-flex;
+}
+
+.activity-toast-banner {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 38;
+  pointer-events: none;
+  opacity: 0;
+  max-width: min(680px, calc(100vw - 40px));
+  padding: 10px 18px;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #000000;
+  background: #ffe600;
+  text-align: center;
+  transition: opacity 180ms ease, transform 200ms ease;
+}
+
+.activity-toast-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.activity-toast-banner.is-pink {
+  background: #ff5c8a;
+}
+
+.activity-toast-banner.is-blue {
+  background: #7dd3fc;
+}
+
+.scalper-bubble {
+  background: #18181b;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.cortege-bubble {
+  background: #ffe600;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+}
+
+/* --- 5. KATI NPC ÇARPIŞMASI, TARAFTAR AYIRMA & GTA ★ POLİS SİSTEMİ --- */
+.police-wanted-badge {
+  position: absolute;
+  top: 72px;
+  right: 20px;
+  z-index: 35;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ef4444;
+  color: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  animation: policeStarFlash 0.55s steps(2, end) infinite;
+}
+
+.police-wanted-badge.visible {
+  display: inline-flex;
+}
+
+.police-star {
+  color: #ffe600;
+  font-size: 1.15rem;
+}
+
+@keyframes policeStarFlash {
+  0% {
+    background: #ef4444;
+    color: #ffffff;
+  }
+  50% {
+    background: #1d4ed8;
+    color: #ffe600;
+  }
+  100% {
+    background: #ef4444;
+    color: #ffffff;
+  }
+}
+
+.physics-bubble {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 7px 14px;
+  max-width: 340px;
+  white-space: normal;
+  text-align: center;
+}
+
+.physics-bubble.is-peace {
+  background: #ffe600;
+  color: #000000;
+}
+
+.physics-bubble.is-police {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.police-alert-banner {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 39;
+  pointer-events: none;
+  opacity: 0;
+  max-width: min(700px, calc(100vw - 40px));
+  padding: 10px 18px;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  transition: opacity 180ms ease, transform 200ms ease;
+}
+
+.police-alert-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.police-alert-banner.is-warn {
+  background: #ffe600;
+  color: #000000;
+}
+
+.police-alert-banner.is-police {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.police-alert-banner.is-info {
+  background: #7dd3fc;
+  color: #000000;
+}
+
+@media (max-width: 900px) {
+  .cam-modes-dock {
+    right: 12px;
+    bottom: 112px;
+    padding: 7px 8px;
+  }
+  .cam-modes-row {
+    flex-wrap: wrap;
+    max-width: 240px;
+  }
+}
+
+/* --- 6. 4 ATMOSFER BİLDİRİM ROZETİ, MEKSİKA DALGASI BUTONU & LEAFLET IŞINLAN --- */
+.atmosphere-toast-badge {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  padding: 9px 18px;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atmosphere-toast-badge.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.wave-start-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #7dd3fc;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 120ms ease;
+}
+
+.wave-start-btn:hover {
+  background: #ffe600;
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.ps-teleport-btn {
+  margin-top: 9px;
+  width: 100%;
+  padding: 8px 12px;
+  background: #ffe600;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
+}
+
+.ps-teleport-btn:hover {
+  background: #7dd3fc;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
